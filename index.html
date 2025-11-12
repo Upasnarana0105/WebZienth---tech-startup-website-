@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WebZenith — Home</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #F7F9FC;
+      --white: #ffffff;
+      --primary: #2F6CF6;     /* primary blue */
+      --primary-dark: #2353c6;
+      --accent: #7B61FF;      /* purple accent */
+      --navy: #0F172A;        /* dark text */
+      --muted: #94A3B8;       /* neutral gray */
+      --card: rgba(15,23,42,0.03);
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(15,23,42,0.06);
+      --glass: rgba(255,255,255,0.7);
+    }
+
+    /* Basic reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--navy);
+      -webkit-font-smoothing:antialiased;
+      line-height:1.5;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Container */
+    .container{
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header{
+      background: transparent;
+      padding:22px 0;
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(4px);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      font-family: "Poppins", "Inter", sans-serif;
+      font-weight:700;
+      color:var(--navy);
+      font-size:20px;
+    }
+    .brand .icon{
+      width:40px;height:40px;border-radius:8px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      color:white;font-weight:700;
+      box-shadow: var(--shadow);
+    }
+    nav ul{
+      list-style:none;padding:0;margin:0;display:flex;gap:22px;align-items:center;
+      color:var(--muted);
+    }
+    nav a{ text-decoration:none; color:inherit; font-weight:600; font-size:15px }
+    .cta{
+      padding:10px 16px;border-radius:10px;background:var(--primary);color:white;font-weight:700;
+      border:none;cursor:pointer;box-shadow: 0 6px 18px rgba(47,108,246,0.18);
+      transition: all .18s ease;
+    }
+    .cta:hover{ transform: translateY(-3px); background:var(--primary-dark) }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 520px;
+      gap:36px;
+      align-items:center;
+      padding:56px 0 40px;
+    }
+    .hero h1{
+      font-size:42px;
+      line-height:1.06;
+      margin:0 0 18px;
+      font-weight:800;
+      letter-spacing:-0.3px;
+    }
+    .hero p{ margin:0 0 22px; color:var(--muted); font-size:17px; max-width:620px }
+    .hero .hero-ctas{ display:flex; gap:14px; align-items:center }
+    .btn-outline{
+      padding:10px 16px;border-radius:10px;border:2px solid var(--primary); background:white; color:var(--primary); font-weight:600;
+      cursor:pointer; transition: all .16s ease;
+    }
+    .btn-outline:hover{ background:rgba(47,108,246,0.06) }
+    .hero-visual{
+      background: linear-gradient(180deg, rgba(127,111,255,0.06), rgba(47,108,246,0.03));
+      border-radius:16px;padding:24px; box-shadow:var(--shadow);
+      display:flex; gap:16px; flex-direction:column; align-items:center;
+    }
+    .mockup{
+      width:100%; border-radius:10px; overflow:hidden; background:linear-gradient(180deg,#fff,#f3f8ff);
+      padding:18px; border:1px solid rgba(15,23,42,0.04);
+    }
+
+    /* Services */
+    .section{ padding:36px 0; }
+    .section-title{ display:flex; align-items:center; gap:12px; margin-bottom:18px }
+    .section-title h2{ margin:0; font-size:22px; font-weight:700 }
+    .services-grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:18px;
+    }
+    .card{
+      background:var(--white); padding:18px; border-radius:12px; box-shadow: var(--shadow);
+      border:1px solid rgba(15,23,42,0.03);
+    }
+    .card .icon{ width:48px;height:48px;border-radius:10px;display:grid;place-items:center;font-size:20px;color:white }
+    .service-title{ margin:12px 0 6px; font-weight:600 }
+    .service-desc{ margin:0;color:var(--muted); font-size:14px }
+
+    /* About & product */
+    .two-col{ display:grid; grid-template-columns: 1fr 360px; gap:28px; align-items:center }
+    .stats{ display:flex; gap:18px; margin-top:14px }
+    .stat{ background:var(--card); padding:10px 14px; border-radius:10px; font-weight:700; color:var(--navy) }
+
+    .product-teaser{
+      background: linear-gradient(90deg, rgba(123,97,255,0.12), rgba(47,108,246,0.06)); padding:18px;border-radius:12px;
+      display:flex; gap:14px; align-items:center; justify-content:space-between;
+    }
+    .product-teaser .left{max-width:72%}
+    .notify{
+      display:flex; gap:8px; align-items:center;
+    }
+    .input{
+      padding:10px 12px; border-radius:10px; border:1px solid rgba(15,23,42,0.08); width:220px;
+    }
+    .btn-primary{
+      padding:10px 14px; border-radius:10px; background:var(--primary); color:white; border:none; font-weight:700; cursor:pointer;
+      transition:transform .12s ease;
+    }
+    .btn-primary:hover{ transform: translateY(-3px); background:var(--primary-dark) }
+
+    /* Testimonials */
+    .testimonials{ display:grid; grid-template-columns: repeat(3,1fr); gap:16px; margin-top:14px }
+    .testimonial{ background:var(--white); padding:18px; border-radius:12px; box-shadow:var(--shadow) }
+    .client{ display:flex; gap:12px; align-items:center; margin-bottom:10px }
+    .avatar{ width:44px;height:44px;border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--accent)); color:white; display:grid;place-items:center; font-weight:700 }
+
+    /* Contact & footer */
+    .contact{ background:var(--white); padding:18px; border-radius:12px; box-shadow:var(--shadow) }
+    form{ display:grid; gap:10px }
+    label{ font-size:13px; color:var(--muted) }
+    .footer{
+      margin-top:28px; padding:28px 0; background: linear-gradient(180deg, #07102a, #061226); color: #dbe9ff; border-radius:10px;
+    }
+    .footer-grid{ display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:18px; width: min(1200px,92%); margin:0 auto; align-items:start }
+    .footer h4{ margin:0 0 8px 0; font-weight:700; color:#fff }
+    .socials{ display:flex; gap:10px; margin-top:8px }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{ grid-template-columns: 1fr; text-align:center }
+      .hero .hero-visual{ order:-1 }
+      .services-grid{ grid-template-columns: repeat(2,1fr) }
+      .two-col{ grid-template-columns: 1fr }
+      .testimonials{ grid-template-columns: 1fr }
+      .footer-grid{ grid-template-columns: 1fr 1fr; gap:12px }
+    }
+    @media (max-width: 520px){
+      nav ul{ display:none }
+      .services-grid{ grid-template-columns: 1fr }
+      .brand .text{display:none}
+      .container{ width:94% }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="icon" aria-hidden="true">WZ</div>
+        <div class="text">WebZenith</div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#product">Product</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <button class="cta" id="quoteBtn">Get a Quote</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <small style="color:var(--accent);font-weight:700">🚀 New Product Coming Soon</small>
+        <h1>We build web & mobile experiences that take your business to its zenith.</h1>
+        <p>From websites to branding and social strategy, WebZenith combines modern design with solid engineering to help brands grow online.</p>
+
+        <div class="hero-ctas">
+          <button class="cta" id="mainQuote">Get a Quote</button>
+          <button class="btn-outline" id="explore">Explore Services</button>
+        </div>
+
+        <div style="margin-top:22px;color:var(--muted);font-size:14px">Trusted by startups & enterprises — delivering fast, reliable digital solutions.</div>
+      </div>
+
+      <aside class="hero-visual" aria-hidden="true">
+        <div style="font-weight:700;color:var(--navy)">Product & Platform Preview</div>
+        <div class="mockup">
+          <!-- simple mock UI -->
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:64%;background:linear-gradient(180deg,white,#f7fbff);padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.03)">
+              <div style="height:14px;width:30%;background:rgba(47,108,246,0.12);border-radius:6px;margin-bottom:12px"></div>
+              <div style="height:10px;width:60%;background:rgba(15,23,42,0.04);border-radius:6px;margin-bottom:8px"></div>
+              <div style="height:160px;background:linear-gradient(180deg,#eef6ff,#ffffff);border-radius:8px"></div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+              <div style="height:34px;background:rgba(15,23,42,0.04);border-radius:8px;width:100%"></div>
+              <div style="height:90px;background:linear-gradient(180deg,#fff,#f8f9ff);border-radius:8px"></div>
+            </div>
+          </div>
+        </div>
+
+        <small style="color:var(--muted)">Preview of product UI & dashboard components</small>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <div class="section-title">
+        <h2>Our Services</h2>
+      </div>
+
+      <div class="services-grid" aria-hidden="false">
+        <div class="card">
+          <div class="icon" style="background:linear-gradient(135deg,var(--primary),var(--accent))">💻</div>
+          <div class="service-title">Web Development</div>
+          <p class="service-desc">Modern, responsive websites optimized for performance and conversions.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon" style="background:linear-gradient(135deg,var(--accent),var(--primary))">📱</div>
+          <div class="service-title">Mobile Apps</div>
+          <p class="service-desc">iOS & Android apps built with scalability and great UX.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon" style="background:linear-gradient(135deg,var(--primary),#5fd6ff)">📈</div>
+          <div class="service-title">Social Media</div>
+          <p class="service-desc">Strategy, content, and ads to help you grow your online presence.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon" style="background:linear-gradient(135deg,#6dd5b0,var(--primary))">🎨</div>
+          <div class="service-title">Branding & Creative</div>
+          <p class="service-desc">Logo, visual identity, and marketing creatives that tell your story.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT + STATS -->
+    <section id="about" class="section">
+      <div class="two-col">
+        <div>
+          <div class="section-title">
+            <h2>About Us</h2>
+          </div>
+          <p style="color:var(--muted);">WebZenith is a modern tech studio focused on building meaningful digital products and experiences. We combine design, development, and marketing to deliver measurable results for startups and enterprises.</p>
+
+          <div class="stats" aria-hidden="true">
+            <div class="stat">2+ years</div>
+            <div class="stat">50+ projects</div>
+            <div class="stat">20+ clients</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="product-teaser" id="product">
+            <div class="left">
+              <div style="font-weight:700">Launching Our Product Soon</div>
+              <div style="color:var(--muted);margin-top:6px">We are building an all-in-one toolkit to simplify online growth. Join our waitlist for early access.</div>
+            </div>
+
+            <div class="notify">
+              <input class="input" id="notifyEmail" type="email" placeholder="your email" aria-label="Email for notifications">
+              <button class="btn-primary" id="notifyBtn">Notify Me</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+      <div class="section-title"><h2>What Our Clients Say</h2></div>
+
+      <div class="testimonials">
+        <div class="testimonial">
+          <div class="client">
+            <div class="avatar">RS</div>
+            <div>
+              <div style="font-weight:700">Riya Sharma</div>
+              <div style="font-size:13px;color:var(--muted)">CEO, Bloom Agency</div>
+            </div>
+          </div>
+          <div style="color:var(--muted);font-size:15px">“WebZenith completely transformed our online presence — clean design and reliable delivery.”</div>
+        </div>
+
+        <div class="testimonial">
+          <div class="client">
+            <div class="avatar">AP</div>
+            <div>
+              <div style="font-weight:700">Arjun Patel</div>
+              <div style="font-size:13px;color:var(--muted)">Co-Founder, TechNest</div>
+            </div>
+          </div>
+          <div style="color:var(--muted);font-size:15px">“Creative and result-driven — they handled our app UI and social campaigns end-to-end.”</div>
+        </div>
+
+        <div class="testimonial">
+          <div class="client">
+            <div class="avatar">MK</div>
+            <div>
+              <div style="font-weight:700">Mehak Kapoor</div>
+              <div style="font-size:13px;color:var(--muted)">Marketing Head, BrightSky</div>
+            </div>
+          </div>
+          <div style="color:var(--muted);font-size:15px">“A young team with clear UX thinking — designs that helped us attract users.”</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="section-title"><h2>Contact Us</h2></div>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start">
+        <div>
+          <div class="contact">
+            <form id="contactForm">
+              <label for="name">Your Name</label>
+              <input id="name" class="input" required placeholder="e.g. Upasna Rana" />
+              <label for="email">Email</label>
+              <input id="email" class="input" type="email" required placeholder="hello@you.com" />
+              <label for="message">Message</label>
+              <textarea id="message" class="input" rows="4" placeholder="Tell us about your project..."></textarea>
+              <div style="display:flex;gap:10px;margin-top:6px">
+                <button type="submit" class="btn-primary">Send Message</button>
+                <button type="button" class="btn-outline" id="clearBtn">Clear</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside>
+          <div style="background:var(--white);padding:18px;border-radius:12px;box-shadow:var(--shadow)">
+            <h3 style="margin:0 0 8px">Get in touch</h3>
+            <div style="color:var(--muted);font-size:14px">91 Springboard, Sector 18, Gurugram, Haryana, India</div>
+            <div style="margin-top:10px;font-weight:700">+91 98765 43210</div>
+            <div style="margin-top:6px;color:var(--muted)">contact@webzenith.com</div>
+            <div style="margin-top:12px">
+              <div style="font-size:13px;color:var(--muted)">Follow us</div>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <div style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.06);display:grid;place-items:center;color:var(--white)">in</div>
+                <div style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.06);display:grid;place-items:center;color:var(--white)">fb</div>
+                <div style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.06);display:grid;place-items:center;color:var(--white)">tw</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" aria-label="Footer">
+    <div class="footer-grid">
+      <div>
+        <h4>WebZenith</h4>
+        <p style="color: #cfe3ff; margin-top:6px">A modern tech studio building digital experiences — web, apps and creative services to help brands grow.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <a href="#home" style="color:#dbe9ff;text-decoration:none">Home</a>
+          <a href="#services" style="color:#dbe9ff;text-decoration:none">Services</a>
+          <a href="#product" style="color:#dbe9ff;text-decoration:none">Product</a>
+          <a href="#contact" style="color:#dbe9ff;text-decoration:none">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <div style="color:#cfe3ff;margin-top:6px">91 Springboard, Bengaluru, India</div>
+        <div style="font-weight:700;margin-top:8px;">+91 98765 43210</div>
+        <div style="margin-top:6px;color:#cfe3ff">info@webzenith.com</div>
+      </div>
+
+      <div>
+        <h4>Subscribe</h4>
+        <p style="color:#cfe3ff;margin-top:6px">Get product updates and design tips from our team.</p>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <input class="input" id="footEmail" placeholder="Your email" />
+          <button class="btn-primary" id="footSubscribe">Subscribe</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;color:#9fbff2;margin-top:18px;font-size:13px">
+      © 2025 WebZenith. All Rights Reserved — Designed with 💙 by WebZenith Team
+    </div>
+  </footer>
+
+  <script>
+    // Simple interactions: contact form & notify
+    document.getElementById('notifyBtn').addEventListener('click', function(){
+      const email = document.getElementById('notifyEmail').value.trim();
+      if(!email){
+        alert('Please enter your email to get notified.');
+        return;
+      }
+      // For demo: show thank you
+      alert('Thanks! We will notify ' + email + ' when the product launches.');
+      document.getElementById('notifyEmail').value = '';
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email){
+        alert('Please fill in name and email.');
+        return;
+      }
+      // Normally here you'd send to server; for demo we log and show a confirmation:
+      console.log('Contact submission:', { name, email, message });
+      alert('Thanks, ' + name + '! Your message has been received.');
+      this.reset();
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', function(){
+      document.getElementById('contactForm').reset();
+    });
+
+    document.getElementById('quoteBtn').addEventListener('click', function(){
+      window.location.hash = '#contact';
+      // optionally focus the name field:
+      setTimeout(()=>document.getElementById('name').focus(), 300);
+    });
+
+    // Footer subscribe
+    document.getElementById('footSubscribe').addEventListener('click', function(){
+      const em = document.getElementById('footEmail').value.trim();
+      if(!em){ alert('Enter an email to subscribe.'); return;}
+      alert('Subscribed: ' + em);
+      document.getElementById('footEmail').value = '';
+    });
+
+  </script>
+
+</body>
+</html>
+
+
+
